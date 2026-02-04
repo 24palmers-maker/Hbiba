@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 400px;
+    width: 100%;
+}
+h1 {
+    font-size: clamp(1.8em, 6vw, 2.6em);
+    color: white;
+}
+button {
+    font-size: 1.1em;
+    padding: 14px 32px;
+    border: none;
+    border-radius: 40px;
+    margin: 10px;
+}
+#yesBtn { background: #ff1f4a; color: white; }
+#noBtn { background: white; color: #ff1f4a; position: absolute; }
+
+#message {
+    display: none;
+    font-size: clamp(1.2em, 4.5vw, 1.6em);
+    color: white;
+    margin-top: 20px;
+}
+.float-img {
+    position: absolute;
+    width: 55px;
+    animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+    from { transform: translateY(110vh); }
+    to { transform: translateY(-130vh); }
+}
+.confetti {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    animation: confettiFall 3s linear forwards;
+}
+@keyframes confettiFall {
+    to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Wash tbghi tkoun Valentine Dyali ? 💘</h1>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 🙈</button>
+
+    <div id="message">
+        🇲🇦💖 Mabrok! 💖🇲🇦<br><br>
+        Booking dyalek li <b>14 Feb</b> confirmed ❤️<br><br>
+        🚗 Long Drive<br>
+        🍽️ Good Food<br>
+        💑 Good Company<br>
+        ☀️ Followed by a Slow Sunday Morning 💕
+    </div>
+</div>
+
+<audio id="loveMusic" preload="auto">
+    <source src="la-faute-diali.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const loveMusic = document.getElementById("loveMusic");
+
+function moveNoButton() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("touchstart", moveNoButton);
+
+yesBtn.addEventListener("click", () => {
+    document.querySelector("h1").style.display = "none";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    message.style.display = "block";
+
+    loveMusic.play();
+    launchConfetti();
+});
+
+for (let i = 0; i < 12; i++) {
+    const img = document.createElement("img");
+    img.src = "cow.png";
+    img.className = "float-img";
+    img.style.left = Math.random() * 100 + "vw";
+    img.style.animationDuration = (7 + Math.random() * 6) + "s";
+    document.body.appendChild(img);
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const c = document.createElement("div");
+        c.className = "confetti";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+</script>
+
+</body>
+</html>
